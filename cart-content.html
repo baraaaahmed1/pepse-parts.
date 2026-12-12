@@ -1,0 +1,130 @@
+<div class="cart-sheet">
+  <p id="cartEmpty" class="cart-empty">لم تضف منتجات إلى العربة بعد.</p>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-summary">
+    <div class="cart-total"><span>إجمالي القطع</span><strong id="cartTotalQuantity">0</strong></div>
+    <div class="cart-total"><span>المجموع قبل الخصم</span><strong id="cartSubtotalPrice">0 جنيه</strong></div>
+    <div class="cart-total coupon-discount-row" id="cartCouponDiscountRow" hidden>
+      <span id="cartCouponDiscountLabel">خصم القسيمة</span>
+      <strong id="cartCouponDiscountAmount">0 جنيه</strong>
+    </div>
+    <div class="cart-total"><span>الإجمالي بعد الخصم</span><strong id="cartTotalPrice">0 جنيه</strong></div>
+    <div id="cartCheckoutActions">
+      <form class="coupon-apply-form" id="couponApplyForm">
+        <label for="couponCodeInput">قسيمة الشراء</label>
+        <div class="coupon-apply-controls">
+          <input id="couponCodeInput" name="couponCode" type="text" maxlength="40" autocomplete="off" placeholder="اكتب كود القسيمة" pattern="[A-Za-z0-9_\-]{3,40}" />
+          <button class="btn btn-secondary" id="applyCouponButton" type="submit">تطبيق القسيمة</button>
+          <button class="btn btn-secondary" id="removeCouponButton" type="button" hidden>إزالة القسيمة</button>
+        </div>
+        <small>الخصم على قيمة الأصناف فقط.</small>
+      </form>
+      <p id="couponStatus" class="form-status" role="status" aria-live="polite"></p>
+      <p class="order-price-note">التوافر النهائي يؤكده فريق المبيعات.</p>
+      <button class="btn btn-primary" id="checkoutStartButton" type="button" disabled>إتمام الطلب</button>
+    </div>
+    <form id="checkoutForm" class="checkout-form" hidden>
+      <label class="cart-customer-field">
+        <span>اسمك أو اسم المحل</span>
+        <input id="cartShopName" name="shopName" type="text" maxlength="120" autocomplete="name" required />
+      </label>
+      <label class="cart-customer-field">
+        <span>رقم الهاتف للتواصل</span>
+        <input id="cartPhone" name="phone" type="tel" maxlength="40" autocomplete="tel" required />
+      </label>
+      <fieldset class="fulfillment-method-options">
+        <legend>طريقة الاستلام</legend>
+        <label>
+          <input type="radio" name="fulfillmentMethod" value="shipping" checked />
+          <span>شحن</span>
+        </label>
+        <label>
+          <input type="radio" name="fulfillmentMethod" value="pickup" />
+          <span>استلام من المحل</span>
+        </label>
+      </fieldset>
+      <div id="storePickupDetails" class="payment-instructions pickup-instructions" hidden>
+        <strong>عنوان الاستلام من المحل</strong>
+        <span>العتبة - شارع محمد علي، عمارة أبو الجوخ، الدور الثالث</span>
+      </div>
+      <label class="cart-customer-field shipping-order-field" data-shipping-required="true">
+        <span>شركة الشحن</span>
+        <input id="cartShippingCompany" name="shippingCompany" type="text" maxlength="120" autocomplete="organization" placeholder="اكتب اسم شركة الشحن" required />
+      </label>
+      <label class="cart-customer-field shipping-order-field" data-shipping-required="true">
+        <span>المحافظة</span>
+        <select id="cartGovernorate" name="governorate" required>
+          <option value="" selected disabled>اختر المحافظة</option>
+          <option>القاهرة</option>
+          <option>الجيزة</option>
+          <option>الإسكندرية</option>
+          <option>القليوبية</option>
+          <option>البحيرة</option>
+          <option>مطروح</option>
+          <option>دمياط</option>
+          <option>الدقهلية</option>
+          <option>كفر الشيخ</option>
+          <option>الغربية</option>
+          <option>المنوفية</option>
+          <option>الشرقية</option>
+          <option>الإسماعيلية</option>
+          <option>بورسعيد</option>
+          <option>السويس</option>
+          <option>شمال سيناء</option>
+          <option>جنوب سيناء</option>
+          <option>بني سويف</option>
+          <option>الفيوم</option>
+          <option>المنيا</option>
+          <option>أسيوط</option>
+          <option>الوادي الجديد</option>
+          <option>سوهاج</option>
+          <option>قنا</option>
+          <option>الأقصر</option>
+          <option>أسوان</option>
+          <option>البحر الأحمر</option>
+        </select>
+      </label>
+      <label class="cart-customer-field shipping-order-field" data-shipping-required="true">
+        <span>العنوان بالتفصيل</span>
+        <textarea id="cartAddress" name="address" maxlength="500" rows="3" autocomplete="street-address" required></textarea>
+      </label>
+      <label class="cart-customer-field shipping-order-field">
+        <span>علامة مميزة (اختياري)</span>
+        <input id="cartLandmark" name="landmark" type="text" maxlength="160" />
+      </label>
+      <fieldset class="payment-method-options">
+        <legend>طريقة الدفع</legend>
+        <label data-cash-on-delivery-option hidden>
+          <input type="radio" name="paymentMethod" value="cash_on_delivery" disabled />
+          <span>الدفع عند الاستلام</span>
+        </label>
+        <label>
+          <input type="radio" name="paymentMethod" value="instapay" />
+          <img class="payment-method-icon" src="instapay-icon.svg" alt="" aria-hidden="true" />
+          <span>تحويل إنستا باي يدوي</span>
+        </label>
+        <label>
+          <input type="radio" name="paymentMethod" value="wallet_transfer" />
+          <img class="payment-method-icon" src="wallet-icon.svg" alt="" aria-hidden="true" />
+          <span>تحويل محفظة إلكترونية</span>
+        </label>
+      </fieldset>
+      <p class="payment-future-note"><strong>الدفع عبر فوري قريبًا</strong></p>
+      <div id="instapayPaymentDetails" class="payment-instructions" hidden>
+        <strong>بيانات التحويل عبر إنستا باي</strong>
+        <span>اسم المستفيد: أمجد محمود محمد</span>
+        <span>البنك: البنك التجاري الدولي (CIB)</span>
+        <span>رقم الحساب: <bdi dir="ltr">100070563945</bdi></span>
+        <small>سيتم مراجعة التحويل يدويًا قبل اعتماد الطلب. يمكنك التواصل معنا عبر واتساب عند الحاجة.</small>
+      </div>
+      <p id="paymentMethodNote" class="order-price-note" role="status" aria-live="polite"></p>
+      <p id="fulfillmentMethodNote" class="order-price-note" role="status" aria-live="polite"></p>
+      <p class="order-price-note">السعر أو التوافر النهائي قد يحتاجان إلى تأكيد المبيعات.</p>
+      <div class="checkout-actions">
+        <button class="btn btn-secondary" id="checkoutBackButton" type="button">الرجوع إلى العربة</button>
+        <button class="btn btn-primary" id="sendCartButton" type="submit" disabled>تأكيد الطلب</button>
+      </div>
+    </form>
+    <p id="cartOrderStatus" class="form-status" role="status" aria-live="polite"></p>
+  </div>
+</div>

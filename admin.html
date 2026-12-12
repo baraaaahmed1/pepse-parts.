@@ -4,93 +4,238 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>إدارة الطلبات | PEPSE PARTS</title>
+    <link rel="icon" type="image/jpeg" href="WhatsApp%20Image%202026-10-11%20at%202.39.20%20PM.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <style>
-      .admin-page { padding: 36px 0 64px; }
-      .admin-panel { padding: 24px; border: 1px solid rgba(148, 163, 184, .2); border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
-      .admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-      .admin-heading h1 { margin: 0; font-size: 1.6rem; }
-      .admin-login { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; max-width: 760px; }
-      .admin-login label { display: grid; gap: 5px; color: var(--muted); }
-      .admin-login input { padding: 10px 12px; }
-      .admin-table-wrap { overflow-x: auto; }
-      .admin-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-      .admin-table th, .admin-table td { padding: 12px 10px; border-bottom: 1px solid #e8edf5; text-align: right; vertical-align: top; white-space: pre-line; }
-      .admin-table th { color: var(--muted); white-space: nowrap; }
-      .admin-table select { padding: 7px; border: 1px solid #d5deeb; border-radius: 8px; background: #fff; font: inherit; }
-      .admin-items { margin: 0; padding-right: 18px; }
-      .admin-status { min-height: 1.6em; margin: 12px 0 0; color: var(--muted); }
-      .admin-empty { padding: 28px 8px; color: var(--muted); text-align: center; }
-      .catalog-upload-panel { display: grid; gap: 12px; margin: 20px 0; padding: 18px; border: 1px solid #dfe6f1; border-radius: 14px; background: #f8fafc; }
-      .catalog-upload-panel[hidden] { display: none; }
-      .catalog-upload-panel form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
-      .catalog-upload-panel label { display: grid; gap: 6px; color: var(--muted); }
-      .catalog-upload-panel input[type="file"] { min-height: 42px; }
-      @media (max-width: 640px) {
-        .admin-panel { padding: 16px; }
-        .admin-heading { align-items: flex-start; flex-direction: column; }
-        .admin-login { grid-template-columns: 1fr; }
-        .catalog-upload-panel form { grid-template-columns: 1fr; }
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css?v=20261210-coupon-conditions-1" />
   </head>
   <body>
     <main class="container admin-page">
+      <div class="admin-topline">
+        <a class="logo" href="pag2.html" aria-label="العودة إلى الرئيسية">
+          <div class="logo-mark">
+            <img src="WhatsApp%20Image%202026-10-11%20at%202.39.20%20PM.jpeg" alt="" />
+          </div>
+          <span>PEPSE PARTS</span>
+        </a>
+        <a class="admin-back-link" href="products.html">العودة إلى الكتالوج <span aria-hidden="true">←</span></a>
+      </div>
+
       <section class="admin-panel">
         <div class="admin-heading">
           <div>
             <span class="eyebrow">PEPSE PARTS</span>
             <h1>إدارة الطلبات والرسائل</h1>
+            <p>تابع الطلبات وجدّد قائمة الأصناف من مكان واحد.</p>
           </div>
-          <div>
+          <div class="admin-heading-actions">
             <button class="btn btn-secondary" id="refreshOrders" type="button" hidden>تحديث القائمة</button>
-            <a class="btn btn-secondary" href="products.html">العودة إلى الموقع</a>
           </div>
         </div>
-        <form class="admin-login" id="adminLogin">
-          <label>
-            اسم المستخدم
-            <input id="adminUsername" type="text" value="admin" autocomplete="username" required />
-          </label>
-          <label>
-            كلمة المرور
-            <input id="adminPassword" type="password" autocomplete="current-password" required />
-          </label>
-          <button class="btn btn-primary" type="submit">عرض الطلبات</button>
-        </form>
-        <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
-        <section class="catalog-upload-panel" id="catalogUploadPanel" hidden>
-          <strong>تحديث ملف الكتالوج والكميات</strong>
-          <small>ارفع نسخة Excel جديدة بصيغة XLSX بنفس أعمدة الملف الحالي. يُحفظ الملف القديم تلقائيًا كنسخة احتياطية قبل التطبيق.</small>
-          <form id="catalogUploadForm">
+
+        <section class="admin-login-panel" aria-labelledby="adminLoginTitle">
+          <div class="admin-subheading">
+            <span class="admin-step">01</span>
+            <div>
+              <h2 id="adminLoginTitle">تسجيل الدخول</h2>
+              <p>أدخل بيانات الإدارة لعرض الطلبات وإدارة الكتالوج.</p>
+            </div>
+          </div>
+          <form class="admin-login" id="adminLogin">
             <label>
-              ملف الكتالوج الجديد
-              <input id="catalogUploadFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+              اسم المستخدم
+              <select id="adminUsername" autocomplete="username" required>
+                <option value="admin">admin</option>
+              </select>
             </label>
-            <button class="btn btn-primary" type="submit">رفع وتطبيق التحديث</button>
+            <label>
+              كلمة المرور
+              <input id="adminPassword" type="password" autocomplete="current-password" required />
+            </label>
+            <button class="btn btn-primary" type="submit">دخول إلى لوحة الإدارة</button>
           </form>
-          <p class="admin-status" id="catalogUploadStatus" role="status" aria-live="polite"></p>
+          <details class="admin-account-setup">
+            <summary>تفعيل حساب عامل لأول مرة</summary>
+            <p>أدخل رمز التفعيل الذي أعطاه لك الأدمن، ثم أنشئ كلمة مرورك.</p>
+            <form id="activateAccountForm" class="admin-account-form">
+              <label>
+                اسم المستخدم
+                <select id="activateUsername" required>
+                  <option value="">اختر اسم المستخدم</option>
+                </select>
+              </label>
+              <label>
+                رمز التفعيل
+                <input id="activationToken" type="text" autocomplete="one-time-code" required />
+              </label>
+              <label>
+                كلمة المرور الجديدة
+                <input id="activationPassword" type="password" autocomplete="new-password" required />
+              </label>
+              <button class="btn btn-secondary" type="submit">تفعيل الحساب</button>
+            </form>
+            <p class="admin-status" id="activationStatus" role="status" aria-live="polite"></p>
+          </details>
         </section>
+
+        <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
         <div class="admin-table-wrap">
           <table class="admin-table" id="ordersTable" hidden>
             <thead>
               <tr>
                 <th>رقم / التاريخ</th>
                 <th>النوع</th>
-                <th>المحل والتواصل</th>
+                <th>العميل والتواصل</th>
                 <th>التفاصيل / الأصناف</th>
                 <th>طريقة الدفع والتحصيل</th>
-                <th>الحالة</th>
+                <th>حالة الطلب</th>
+                <th>البوليصة / نسخ الطلب</th>
               </tr>
             </thead>
             <tbody id="ordersBody"></tbody>
           </table>
         </div>
+        <section class="catalog-upload-panel" id="changePasswordPanel" hidden>
+          <div class="admin-subheading">
+            <span class="admin-step">05</span>
+            <div>
+              <h2>تغيير كلمة المرور</h2>
+              <p>متاح للأدمن وجميع العاملين؛ اختر كلمة المرور التي تناسبك بدون شرط لعدد الحروف أو الأرقام.</p>
+            </div>
+          </div>
+          <form id="changePasswordForm" class="admin-account-form">
+            <label>
+              كلمة المرور الجديدة
+              <input id="newStaffPassword" type="password" autocomplete="new-password" required />
+            </label>
+            <button class="btn btn-primary" type="submit">حفظ كلمة المرور</button>
+          </form>
+          <p class="admin-status" id="changePasswordStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section class="catalog-upload-panel" id="userManagementPanel" hidden>
+          <div class="admin-subheading">
+            <span class="admin-step">06</span>
+            <div>
+              <h2>إدارة حسابات العاملين</h2>
+              <p>أضف اسم المستخدم وحدد صلاحياته، ثم أرسل له رمز التفعيل لمرة واحدة. إدارة الحسابات للأدمن فقط.</p>
+            </div>
+          </div>
+          <form id="staffUserForm" class="admin-account-form">
+            <label>
+              اسم المستخدم
+              <input id="newStaffUsername" type="text" minlength="3" maxlength="40" autocomplete="off" required />
+            </label>
+            <fieldset class="staff-permissions">
+              <legend>الصلاحيات</legend>
+              <label><input type="checkbox" name="staffPermission" value="orders" checked /> عرض الطلبات والرسائل والتواصل مع العملاء</label>
+              <label><input type="checkbox" name="staffPermission" value="order_updates" checked /> تحديث الحالات والدفع ورفع البوليصة وتعديل الفاتورة</label>
+              <label><input type="checkbox" name="staffPermission" value="catalog" /> تعديل الأسعار والكميات ورفع الكتالوج</label>
+              <label><input type="checkbox" name="staffPermission" value="coupons" /> إدارة كوبونات الخصم</label>
+            </fieldset>
+            <button class="btn btn-primary" type="submit">إضافة مستخدم</button>
+          </form>
+          <p class="admin-status" id="userManagementStatus" role="status" aria-live="polite"></p>
+          <div class="admin-account-form" id="setupCodePanel" hidden>
+            <label>
+              رمز تفعيل لمرة واحدة — أرسله للعامل بشكل خاص
+              <input id="setupCodeDisplay" type="text" readonly />
+            </label>
+            <button class="btn btn-secondary" id="copySetupCode" type="button">نسخ رمز التفعيل</button>
+          </div>
+          <div id="staffUserList" class="staff-user-list" aria-live="polite"></div>
+        </section>
+        <section class="catalog-upload-panel" id="catalogUploadPanel" hidden>
+          <div class="admin-subheading">
+            <span class="admin-step">02</span>
+            <div>
+              <h2>تحديث ملف الكتالوج والكميات</h2>
+              <p>ارفع نسخة Excel الجديدة لتحديث الأصناف والأسعار والتوافر.</p>
+            </div>
+          </div>
+          <div class="catalog-upload-note">
+            <span aria-hidden="true">i</span>
+            <p>ارفع ملف XLSX كاملًا. يقرأ النظام أول ورقة ويطابق أعمدة الصنف والسعر والكمية تلقائيًا، ثم يفحص القائمة ويحفظ نسخة احتياطية قبل التحديث.</p>
+          </div>
+          <form id="catalogUploadForm">
+            <label>
+              <span>اختيار ملف القائمة الجديدة</span>
+              <input id="catalogUploadFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+              <small id="catalogFileName" class="catalog-file-name">لم يتم اختيار ملف بعد</small>
+            </label>
+            <button class="btn btn-primary" type="submit">فحص وتطبيق التحديث</button>
+          </form>
+          <p class="admin-status" id="catalogUploadStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section class="catalog-upload-panel catalog-product-edit-panel" id="catalogProductEditPanel" hidden>
+          <div class="admin-subheading">
+            <span class="admin-step">03</span>
+            <div>
+              <h2>تعديل سعر أو كمية صنف</h2>
+              <p>ابحث باسم الصنف، ثم عدّل السعر النهائي أو المخزون واحفظ التغيير في قاعدة البيانات.</p>
+            </div>
+          </div>
+          <label>
+            <span>البحث في الأصناف</span>
+            <input id="catalogProductSearch" type="search" autocomplete="off" placeholder="اكتب حرفين أو أكثر من اسم الصنف" />
+          </label>
+          <p class="admin-status" id="catalogProductStatus" role="status" aria-live="polite"></p>
+          <div class="catalog-product-list" id="catalogProductList"></div>
+        </section>
+        <section class="coupon-management-panel" id="couponManagementPanel" hidden>
+          <div class="admin-subheading">
+            <span class="admin-step">04</span>
+            <div>
+              <h2>قسائم الشراء والخصومات</h2>
+              <p>أنشئ كودًا بنسبة مئوية أو بقيمة بالجنيه، ثم فعّله أو أوقفه متى شئت.</p>
+            </div>
+          </div>
+          <form id="couponForm" class="coupon-admin-form">
+            <label>
+              <span>كود القسيمة</span>
+              <input id="couponCode" name="code" type="text" minlength="3" maxlength="40" pattern="[A-Za-z0-9_\-]{3,40}" autocomplete="off" required />
+              <small>استخدم حروفًا إنجليزية أو أرقامًا أو - أو _.</small>
+            </label>
+            <label>
+              <span>نوع الخصم</span>
+              <select id="couponDiscountType" name="discountType">
+                <option value="percentage">نسبة مئوية</option>
+                <option value="fixed">مبلغ بالجنيه</option>
+              </select>
+            </label>
+            <label>
+              <span id="couponValueLabel">نسبة الخصم (%)</span>
+              <input id="couponDiscountValue" name="discountValue" type="number" min="0.01" max="100" step="0.01" required />
+            </label>
+            <label>
+              <span>الحد الأدنى لقيمة الفاتورة (اختياري)</span>
+              <input id="couponMinSubtotal" name="minSubtotal" type="number" min="0.01" step="0.01" placeholder="بدون حد أدنى" />
+            </label>
+            <label class="coupon-product-search">
+              <span>بحث عن منتجات للشرط (اختياري)</span>
+              <input id="couponProductSearch" type="search" autocomplete="off" placeholder="اكتب جزءًا من اسم المنتج" />
+            </label>
+            <fieldset class="coupon-product-picker">
+              <legend>المنتجات التي تدخل في شرط الكمية</legend>
+              <div id="couponSelectedProducts" class="coupon-selected-products"></div>
+              <div id="couponProductChoices" class="coupon-product-choices" aria-describedby="couponProductHelp"></div>
+              <small id="couponProductHelp">يمكن اختيار أكثر من منتج؛ تُجمع كمياتها للوصول إلى الحد الأدنى.</small>
+            </fieldset>
+            <label>
+              <span>أقل كمية من المنتجات المختارة</span>
+              <input id="couponMinProductQuantity" name="minProductQuantity" type="number" min="1" step="1" placeholder="اتركه فارغًا لإلغاء الشرط" />
+            </label>
+            <p class="coupon-condition-note">كل شرط اختياري. إذا أضفت حد الفاتورة وشرط المنتجات معًا، يكفي تحقق أحدهما لتطبيق الخصم.</p>
+            <div class="coupon-admin-actions">
+              <button class="btn btn-primary" type="submit">إضافة القسيمة</button>
+              <button class="btn btn-secondary" id="cancelCouponEdit" type="button" hidden>إلغاء التعديل</button>
+            </div>
+          </form>
+          <p class="admin-status" id="couponFormStatus" role="status" aria-live="polite"></p>
+          <div class="coupon-list" id="couponList" aria-live="polite"></div>
+        </section>
       </section>
     </main>
-    <script src="admin.js"></script>
+    <script src="admin.js?v=20261210-coupon-conditions-1"></script>
   </body>
 </html>

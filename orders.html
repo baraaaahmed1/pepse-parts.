@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>طلباتي ومتابعة الطلب | PEPSE PARTS</title>
+    <link rel="icon" type="image/jpeg" href="WhatsApp%20Image%202026-10-11%20at%202.39.20%20PM.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261210-public-reference-edit-1" />
+  </head>
+  <body class="order-tracking-page">
+    <header>
+      <div class="container nav">
+        <a class="logo" href="pag2.html" aria-label="العودة إلى الرئيسية">
+          <div class="logo-mark">
+            <img src="WhatsApp%20Image%202026-10-11%20at%202.39.20%20PM.jpeg" alt="شعار PEPSE PARTS" />
+          </div>
+          <span>PEPSE PARTS</span>
+        </a>
+        <a class="btn btn-secondary" href="products.html">متابعة التسوق</a>
+      </div>
+    </header>
+    <main class="container order-tracking-shell">
+      <section class="order-tracking-card" aria-labelledby="ordersTitle">
+        <span class="eyebrow">PEPSE PARTS</span>
+        <h1 id="ordersTitle">طلباتي ومتابعة الطلب</h1>
+        <p>إذا كان هذا نفس الجهاز والمتصفح المستخدم عند الطلب، ستجد طلباتك المحفوظة هنا. ويمكنك البحث عن طلب من أي جهاز برقم الطلب ورقم الهاتف المسجل.</p>
+
+        <section class="saved-orders-section" aria-labelledby="savedOrdersTitle">
+          <h2 id="savedOrdersTitle">طلبات محفوظة على هذا الجهاز</h2>
+          <p id="savedOrdersMessage" class="order-price-note" role="status" aria-live="polite"></p>
+          <div id="savedOrdersList" class="saved-orders-list"></div>
+        </section>
+
+        <section class="order-lookup-section" aria-labelledby="lookupTitle">
+          <h2 id="lookupTitle">البحث عن طلب سابق</h2>
+          <p>اكتب رقم الطلب الذي ظهر بعد إتمامه، ورقم الهاتف نفسه الذي استخدمته عند الطلب.</p>
+          <p class="order-price-note">بعد تحويل المبلغ، تتأكد الإدارة من استلامه وتحدّث حالة الدفع؛ رسالة واتساب وحدها لا تعني أن الدفع تم.</p>
+          <form id="orderLookupForm" class="order-lookup-form">
+            <label>
+              <span>مرجع الطلب</span>
+              <input name="orderReference" type="text" minlength="10" maxlength="10" pattern="[A-Fa-f0-9]{10}" autocomplete="off" required />
+            </label>
+            <label>
+              <span>رقم الهاتف المستخدم عند الطلب</span>
+              <input name="phone" type="tel" maxlength="40" autocomplete="tel" required />
+            </label>
+            <button class="btn btn-primary" id="orderLookupButton" type="submit">ابحث عن الطلب</button>
+          </form>
+          <p id="orderLookupMessage" class="form-status" role="status" aria-live="polite"></p>
+          <div id="orderLookupResult" class="order-lookup-result" hidden></div>
+        </section>
+      </section>
+    </main>
+    <script src="orders.js?v=20261210-public-reference-edit-1"></script>
+  </body>
+</html>

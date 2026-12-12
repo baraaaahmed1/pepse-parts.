@@ -1,12 +1,4 @@
-const getCatalogApiUrl = () => {
-  const host = window.location.hostname;
-  if (host === 'localhost' || host === '127.0.0.1') {
-    if (window.location.port && window.location.port !== '3000') {
-      return `${window.location.protocol}//${host}:3000/api/catalog`;
-    }
-  }
-  return '/api/catalog';
-};
+const getCatalogApiUrl = () => '/api/catalog';
 
 const fetchCatalog = async (attempt = 1) => {
   const apiUrl = new URL(getCatalogApiUrl(), window.location.href);
